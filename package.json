@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "npm run test:unit && npm run test:bdd",
-    "test:unit": "playwright test -c playwright.unit.config.js",
+    "test:unit": "node scripts/run-playwright-unit.mjs",
     "test:bdd": "cucumber-js tests/features/**/*.feature --import tests/steps/**/*.js",
     "test:report": "cucumber-js tests/features/**/*.feature --import tests/steps/**/*.js --format html:reports/cucumber-report.html"
   },

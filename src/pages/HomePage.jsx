@@ -1,7 +1,20 @@
-import { ArrowRight, Clock, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, ShieldCheck, Truck } from 'lucide-react';
+import { useState } from 'react';
 
 export function HomePage({ products, onShopNow }) {
+  const [pinCode, setPinCode] = useState('');
+  const [deliveryMessage, setDeliveryMessage] = useState('');
   const availableProducts = products.filter((product) => product.stock > 0).length;
+
+  function checkDelivery(event) {
+    event.preventDefault();
+    const normalizedPin = pinCode.trim();
+    if (/^\d{6}$/.test(normalizedPin)) {
+      setDeliveryMessage(`Delivery available for ${normalizedPin}`);
+      return;
+    }
+    setDeliveryMessage('Enter a valid 6 digit pincode');
+  }
 
   return (
     <section className="hero" data-testid="home-page">
@@ -18,6 +31,21 @@ export function HomePage({ products, onShopNow }) {
           <span>Shop now</span>
           <ArrowRight size={18} aria-hidden="true" />
         </button>
+        <form className="pin-checker" onSubmit={checkDelivery} aria-label="Delivery pincode checker">
+          <label>
+            <MapPin size={18} aria-hidden="true" />
+            <span>Check delivery</span>
+            <input
+              value={pinCode}
+              onChange={(event) => setPinCode(event.target.value)}
+              inputMode="numeric"
+              placeholder="500001"
+              aria-label="Delivery pincode"
+            />
+          </label>
+          <button className="secondary-action" type="submit">Check</button>
+          {deliveryMessage ? <strong data-testid="delivery-message">{deliveryMessage}</strong> : null}
+        </form>
       </div>
       <div className="hero-products" aria-label="Featured products">
         {products.map((product) => (
@@ -25,7 +53,7 @@ export function HomePage({ products, onShopNow }) {
             <img src={product.image} alt={product.name} />
             <em>{product.badge}</em>
             <strong>{product.name}</strong>
-            <span>${product.price} · {product.delivery}</span>
+            <span>${product.price} - {product.delivery}</span>
           </article>
         ))}
       </div>

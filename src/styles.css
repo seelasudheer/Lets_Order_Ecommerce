@@ -15,6 +15,7 @@ body {
 
 button,
 input,
+select,
 textarea {
   font: inherit;
 }
@@ -135,6 +136,42 @@ main {
   max-width: 620px;
 }
 
+.hero-metrics,
+.tag-list,
+.details-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-metrics span,
+.tag-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 8px 10px;
+  color: #26372b;
+  background: #ffffff;
+  border: 1px solid #dfe5dc;
+  border-radius: 8px;
+}
+
+.pin-checker,
+.coupon-form {
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+}
+
+.pin-checker label,
+.coupon-form label {
+  display: grid;
+  gap: 8px;
+  color: #29352a;
+  font-weight: 800;
+}
+
 .primary-action,
 .secondary-action {
   display: inline-flex;
@@ -241,9 +278,63 @@ main {
 
 .card-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   align-self: end;
+}
+
+.catalog-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(150px, 0.7fr));
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+
+.catalog-toolbar label,
+.checkout-form label,
+.checkout-form fieldset,
+.pack-options {
+  display: grid;
+  gap: 8px;
+  color: #29352a;
+  font-weight: 800;
+}
+
+.search-box {
+  position: relative;
+}
+
+.catalog-toolbar input,
+.catalog-toolbar select,
+.checkout-form input,
+.checkout-form select,
+.checkout-form textarea,
+.coupon-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid #cbd6ca;
+  border-radius: 8px;
+}
+
+.toggle-line {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-line input {
+  width: auto;
+  min-height: auto;
+}
+
+.catalog-status {
+  margin-bottom: 16px;
+  color: #526054;
+  font-weight: 800;
 }
 
 .details-layout,
@@ -285,6 +376,35 @@ main {
   gap: 10px;
 }
 
+.details-tabs button {
+  min-height: 38px;
+  padding: 8px 12px;
+  color: #176b4d;
+  background: #ffffff;
+  border: 1px solid #cbd6ca;
+  border-radius: 8px;
+}
+
+.details-tabs button[aria-selected="true"] {
+  color: #ffffff;
+  background: #176b4d;
+  border-color: #176b4d;
+}
+
+.details-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.details-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .cart-list {
   display: grid;
   gap: 12px;
@@ -316,26 +436,18 @@ main {
   text-align: center;
 }
 
-.checkout-form label {
-  display: grid;
-  gap: 8px;
-  color: #29352a;
-  font-weight: 800;
-}
-
 .checkout-form {
   align-items: stretch;
 }
 
-.checkout-form > label {
+.checkout-form > label,
+.checkout-form > fieldset {
   grid-column: 1;
 }
 
-.checkout-form input,
-.checkout-form textarea {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
+.checkout-form fieldset,
+.pack-options {
+  padding: 14px;
   background: #ffffff;
   border: 1px solid #cbd6ca;
   border-radius: 8px;
@@ -348,7 +460,7 @@ main {
 
 .checkout-summary {
   grid-column: 2;
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 6;
 }
 
 .success-panel {
@@ -384,7 +496,8 @@ main {
   }
 
   .hero-products,
-  .product-grid {
+  .product-grid,
+  .catalog-toolbar {
     grid-template-columns: 1fr;
   }
 

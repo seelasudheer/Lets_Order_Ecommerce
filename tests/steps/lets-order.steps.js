@@ -65,6 +65,7 @@ When('the shopper submits valid delivery details', async function () {
   await this.page.getByLabel('Full name').fill('Sudheer QA');
   await this.page.getByLabel('Email').fill('qa@example.com');
   await this.page.getByLabel('Delivery address').fill('221 Testing Street, Hyderabad');
+  await this.page.getByLabel('I agree to the order terms').check();
   await this.page.getByRole('button', { name: 'Place order' }).click();
 });
 

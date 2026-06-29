@@ -72,7 +72,7 @@ export function ProductsPage({ products, onViewProduct, onAddToCart }) {
         </label>
       </div>
       <div className="catalog-status" data-testid="catalog-status">
-        Showing {visibleProducts.length} of {products.length} products · {wishlistIds.length} saved
+        Showing {visibleProducts.length} of {products.length} products - {wishlistIds.length} saved
       </div>
       <div className="product-grid">
         {visibleProducts.map((product) => (
@@ -81,7 +81,7 @@ export function ProductsPage({ products, onViewProduct, onAddToCart }) {
             <div>
               <p>{product.category}</p>
               <h2>{product.name}</h2>
-              <small>{product.badge} · {product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}</small>
+              <small>{product.badge} - {product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}</small>
               <span>${product.price}</span>
             </div>
             <div className="card-actions">

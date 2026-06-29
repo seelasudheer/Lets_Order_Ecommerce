@@ -1,15 +1,15 @@
 # Lets Order
 
-Lets Order is a Vite + React e-commerce sample application with six pages, component unit tests, and Playwright + Cucumber BDD integration tests.
+Lets Order is a Vite + React e-commerce sample application with six pages, Playwright page-level unit tests, and Playwright + Cucumber BDD integration tests.
 
 ## Pages
 
-1. `Home` - brand landing area and entry point into shopping.
-2. `Products` - product catalog with view and add actions.
-3. `Product Details` - single product review page.
-4. `Cart` - cart item review, quantity controls, and removal.
-5. `Checkout` - customer delivery details and order summary.
-6. `Order Success` - final order confirmation.
+1. `Home` - brand landing area, store metrics, featured products, and pincode delivery checker.
+2. `Products` - searchable/filterable catalog with category filter, sorting, wishlist, stock status, and sold-out handling.
+3. `Product Details` - product tags, pack-size selection, dynamic price, highlights tab, and delivery tab.
+4. `Cart` - cart item review, quantity controls, coupon validation, item subtotals, total, and free-delivery threshold.
+5. `Checkout` - customer details, delivery method, payment method, terms acceptance, and calculated total.
+6. `Order Success` - final confirmation, deterministic order id, delivery estimate, copy state, and order-more action.
 
 ## First Root File for BDD Test Cases
 
@@ -35,6 +35,9 @@ The usual BDD order is:
 |-- cucumber.js
 |-- index.html
 |-- package.json
+|-- playwright.unit.config.js
+|-- scripts
+|   `-- run-playwright-unit.mjs
 |-- vite.config.js
 |-- src
 |   |-- components
@@ -63,35 +66,41 @@ The usual BDD order is:
     |   |-- lets-order.steps.js
     |   `-- world.js
     `-- unit
-        |-- setup.js
-        |-- HomePage.test.jsx
-        |-- ProductsPage.test.jsx
-        |-- ProductDetailsPage.test.jsx
-        |-- CartPage.test.jsx
-        |-- CheckoutPage.test.jsx
-        `-- OrderSuccessPage.test.jsx
+        |-- helpers.js
+        |-- home-page.spec.js
+        |-- products-page.spec.js
+        |-- product-details-page.spec.js
+        |-- cart-page.spec.js
+        |-- checkout-page.spec.js
+        `-- order-success-page.spec.js
 ```
 
 ## Unit Test Cases
 
-Unit tests live in `tests/unit` and use Vitest with React Testing Library. These tests render one React page component at a time and verify one unique behavior for that page.
+Unit tests live in `tests/unit` and use Playwright Test. These are browser-based page unit tests: each spec focuses on one page and verifies that page's own controls, states, and calculations.
 
 Current unit scenarios:
 
-- `HomePage.test.jsx` - verifies that clicking `Shop now` calls the shop action.
-- `ProductsPage.test.jsx` - verifies that clicking `View Coffee Kit` sends the `coffee-kit` product id.
-- `ProductDetailsPage.test.jsx` - verifies that the displayed product is passed to the cart handler.
-- `CartPage.test.jsx` - verifies that removing `Fresh Basket` calls the quantity handler with quantity `0`.
-- `CheckoutPage.test.jsx` - verifies that a completed delivery form submits the order.
-- `OrderSuccessPage.test.jsx` - verifies that clicking `Order more` routes back to products.
+- `home-page.spec.js` - verifies store metrics, featured product delivery labels, pincode validation, and Shop now routing.
+- `products-page.spec.js` - verifies search, category filtering, sorting, in-stock filtering, wishlist count, and sold-out add button state.
+- `product-details-page.spec.js` - verifies tags, highlights, pack-size price changes, delivery tab switching, and catalog return.
+- `cart-page.spec.js` - verifies empty cart behavior, quantity updates, subtotals, free-delivery threshold, and coupon validation.
+- `checkout-page.spec.js` - verifies empty checkout guard, express delivery total, payment method display, and terms-controlled submit button.
+- `order-success-page.spec.js` - verifies customer confirmation, order id, delivery estimate, copy state, and routing back to Products.
 
-The unit-test root setup file is:
+The Playwright unit-test root config file is:
 
 ```text
-tests/unit/setup.js
+playwright.unit.config.js
 ```
 
-Vitest loads that file from `vite.config.js` so Jest DOM matchers like `toBeVisible` and `toBeInTheDocument` are available.
+The unit-test runner is:
+
+```text
+scripts/run-playwright-unit.mjs
+```
+
+That runner starts Vite, waits for the app to respond, runs Playwright, stops the Vite process, and exits with the Playwright status. This avoids Windows npm wrapper shutdown issues.
 
 ## BDD and Integration Test Structure
 
@@ -160,9 +169,9 @@ reports/cucumber-report.html
 
 ## Notes for a QA Programmer
 
-Start with `tests/unit` when you want fast checks for one page component. Start with `tests/features/01-home.feature` when you want to understand the end-user flow.
+Start with `tests/unit` when you want page-level Playwright checks. Start with `tests/features/01-home.feature` when you want to understand the end-user BDD flow.
 
-When adding a unit test, render the page component, pass mock functions with `vi.fn()`, perform one user action, and assert the expected result.
+When adding a unit test, create or reuse a helper in `tests/unit/helpers.js`, navigate to the target page, perform one user action or state change, and assert the visible result with Playwright locators.
 
 When adding a BDD test, write the business-readable scenario first in a `.feature` file. Then add or reuse steps in `tests/steps/lets-order.steps.js`.
 
